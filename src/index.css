@@ -29,13 +29,15 @@
   box-sizing: border-box;
   font-size: 14px;
   font-family: "Comfortaa", cursive;
+  position: relative;
+  display: inline-block;
 }
 
 .form input:focus {
   background: #dbdbdb;
 }
 
-.form button {
+.btn {
   font-family: "Comfortaa", cursive;
   text-transform: uppercase;
   outline: 0;
@@ -70,4 +72,11 @@
 }
 .btn {
   margin-bottom: 17px;
+}
+.password-containe {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
 }

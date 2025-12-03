@@ -75,16 +75,20 @@ function RegisterPage() {
                     placeholder="Enter password"
                     className="form-control"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                  >
-                    {showPassword ? (
-                      <EyeOff className="w-5 h-5" />
-                    ) : (
-                      <Eye className="w-5 h-5" />
-                    )}
-                  </button>
+                  <span>
+                    {" "}
+                    <button
+                      className="password-containe"
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-5 h-5" />
+                      ) : (
+                        <Eye className="w-5 h-5" />
+                      )}
+                    </button>
+                  </span>
                   <p className="error">
                     {errors.password && touched.password && errors.password}
                   </p>
@@ -105,7 +109,11 @@ function RegisterPage() {
                     Register
                   </button>
                 </form>
-                <button type="button" onClick={() => navigate("/login")}>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => navigate("/login")}
+                >
                   Go back Login
                 </button>
               </div>

@@ -1,14 +1,10 @@
 import { Field, Formik } from "formik";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useNavigate } from "react-router-dom";
-import { Navigate, useParams } from "react-router";
-
-import { toast } from "react-toastify";
 import { useEffect, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 function UserEdit({ userData, OnUpdated }) {
-  const navigate = useNavigate();
-  const { name } = useParams();
+  const [showPassword, setShowPassword] = useState(false);
 
   const schema = Yup.object().shape({
     email: Yup.string()
@@ -34,7 +30,7 @@ function UserEdit({ userData, OnUpdated }) {
             role: userData.role,
           }}
           onSubmit={(values) => {
-            OnUpdated({ ...userData, ...values });
+            OnUpdated(userData, values);
           }}
         >
           {({
@@ -64,8 +60,7 @@ function UserEdit({ userData, OnUpdated }) {
                   </p>
                   {/* <span>Password</span> */}
                   <input
-                    disabled={userData}
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     name="password"
                     onChange={handleChange}
                     onBlur={handleBlur}
@@ -73,22 +68,32 @@ function UserEdit({ userData, OnUpdated }) {
                     placeholder="Enter password"
                     className="form-control"
                   />
+                  <span>
+                    <button
+                      className="password-containe"
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-5 h-5" />
+                      ) : (
+                        <Eye className="w-5 h-5" />
+                      )}
+                    </button>
+                  </span>
                   <p className="error">
                     {errors.password && touched.password && errors.password}
                   </p>
-                  <Field
-                    disabled={userData}
-                    name="role"
-                    as="select"
-                    className="form-control inp_text"
-                  >
+                  <Field disabled={userData} name="role" as="select">
                     <option value="user">User</option>
                     <option value="admin">Admin</option>
                   </Field>
                   <p className="error">
                     {errors.role && touched.role && errors.role}
                   </p>
-                  <button type="submit">Updated</button>
+                  <button className="btn" type="submit">
+                    Updated
+                  </button>
                 </form>
               </div>
             </div>

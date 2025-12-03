@@ -4,9 +4,13 @@ import { useNavigate } from "react-router-dom";
 
 import { toast } from "react-toastify";
 import { Eye, EyeOff } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser } from "../store/loginSlice";
+import { roleDashboardMap } from "./RoleBaseDashboard";
 function Login() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
   const schema = Yup.object().shape({
     email: Yup.string()
@@ -30,10 +34,18 @@ function Login() {
     );
 
     if (found) {
-      localStorage.setItem("accessToke", "123");
-      localStorage.setItem("loggedUser", JSON.stringify(found));
+      // localStorage.setItem("loggedUser", JSON.stringify(found));
+      // localStorage.setItem("accessToke", "123");
+      dispatch(
+        setUser({
+          user: found,
+          token: "123",
+        })
+      );
       toast.success("User Loged in successfully");
-      navigate("/home");
+      const role = found.role.toLowerCase();
+      const route = roleDashboardMap[role];
+      navigate(route);
     } else {
       toast.error("Invalid username and password");
     }
@@ -41,50 +53,52 @@ function Login() {
 
   return (
     <>
-      <>
-        <Formik
-          validationSchema={schema}
-          initialValues={{ email: "", password: "" }}
-          onSubmit={(values) => {
-            handleLogin(values);
-          }}
-        >
-          {({
-            values,
-            errors,
-            touched,
-            handleChange,
-            handleBlur,
-            handleSubmit,
-          }) => (
-            <div className="login">
-              <div className="form">
-                <form noValidate onSubmit={handleSubmit}>
-                  <span>Login</span>
-                  <input
-                    type="email"
-                    name="email"
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    value={values.email}
-                    placeholder="Enter email id / username"
-                    className="form-control inp_text"
-                    id="email"
-                  />
-                  <p className="error">
-                    {errors.email && touched.email && errors.email}
-                  </p>
-                  {/* <span>Password</span> */}
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    name="password"
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    value={values.password}
-                    placeholder="Enter password"
-                    className="form-control"
-                  />
+      <Formik
+        validationSchema={schema}
+        initialValues={{ email: "", password: "" }}
+        onSubmit={(values) => {
+          handleLogin(values);
+        }}
+      >
+        {({
+          values,
+          errors,
+          touched,
+          handleChange,
+          handleBlur,
+          handleSubmit,
+        }) => (
+          <div className="login">
+            <div className="form">
+              <form noValidate onSubmit={handleSubmit}>
+                <span>Login</span>
+                <input
+                  type="email"
+                  name="email"
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.email}
+                  placeholder="Enter email id / username"
+                  className="form-control inp_text"
+                  id="email"
+                />
+                <p className="error">
+                  {errors.email && touched.email && errors.email}
+                </p>
+                {/* <span>Password</span> */}
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.password}
+                  placeholder="Enter password"
+                  className="form-control"
+                />
+                <span>
+                  {" "}
                   <button
+                    className="password-containe"
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                   >
@@ -94,19 +108,22 @@ function Login() {
                       <Eye className="w-5 h-5" />
                     )}
                   </button>
-                  <p className="error">
-                    {errors.password && touched.password && errors.password}
-                  </p>
-                  <button type="submit" className="btn">
-                    Login
-                  </button>
-                </form>
-                <button onClick={() => navigate("/register")}>Regsiter</button>
-              </div>
+                </span>
+
+                <p className="error">
+                  {errors.password && touched.password && errors.password}
+                </p>
+                <button type="submit" className="btn">
+                  Login
+                </button>
+              </form>
+              <button className="btn" onClick={() => navigate("/register")}>
+                Regsiter
+              </button>
             </div>
-          )}
-        </Formik>
-      </>
+          </div>
+        )}
+      </Formik>
     </>
   );
 }

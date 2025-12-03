@@ -1,6 +1,3 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
 import RegisterPage from "./pages/RegisterPage";
 import { Navigate, Route, Routes } from "react-router-dom";
@@ -12,36 +9,36 @@ import UserEdit from "./pages/UserEdit";
 import AuthGuard from "./AuthGuard/AuthGuard";
 
 function App() {
-  const [count, setCount] = useState(0);
   const token = localStorage.getItem("accessToke");
+  const user = JSON.parse(localStorage.getItem("loggedUser"))?.role;
+
+  const redirectByRole = () => {
+    if (user === "admin") return "/home";
+    if (user === "user") return "/userhome";
+    return "/login";
+  };
+
   return (
     <>
       <ToastContainer />
-      {/* <Routes>
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/user" element={<UserDashboard />} />
-        <Route path="/useredit/:name" element={<UserEdit />} />
-      </Routes> */}
-
       <Routes>
         <Route
           path="/login"
-          element={token ? <Navigate to="/home" /> : <Login />}
+          element={!token ? <Login /> : <Navigate to={redirectByRole()} />}
         />
         <Route
           path="/register"
-          element={token ? <Navigate to="/home" /> : <RegisterPage />}
+          element={
+            !token ? <RegisterPage /> : <Navigate to={redirectByRole()} />
+          }
         />
-        <Route element={<AuthGuard />}>
+        <Route element={<AuthGuard allowedRole="admin" />}>
           <Route path="/home" element={<Home />} />
-          <Route path="/useredit/:name" element={<UserEdit />} />
         </Route>
-        <Route
-          path="/"
-          element={token ? <Navigate to="/home" /> : <Navigate to="/login" />}
-        />
+        <Route element={<AuthGuard allowedRole="user" />}>
+          <Route path="/userhome" element={<UserDashboard />} />
+        </Route>
+        <Route path="/login" element={<Navigate to={redirectByRole()} />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </>

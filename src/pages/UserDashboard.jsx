@@ -9,6 +9,8 @@ import CardMedia from "@mui/material/CardMedia";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
+import { setUser, userLogeddata } from "../store/loginSlice";
 
 function UserDashboard() {
   const navigate = useNavigate();
@@ -16,19 +18,38 @@ function UserDashboard() {
   const user = JSON.parse(localStorage.getItem("loggedUser"));
   const users = JSON.parse(localStorage.getItem("users"));
 
+  const logedUserData = useSelector(userLogeddata);
+  const dispatch = useDispatch();
+
   const handleEdit = (user) => {
     setuserEditData(user);
   };
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem("loggedUser"));
+    // const user = JSON.parse(localStorage.getItem("loggedUser"));
   }, []);
-  const OnUpdated = (userData) => {
-    if (userData) localStorage.setItem("loggedUser", JSON.stringify(userData));
+  const OnUpdated = (originalData, updatedValues) => {
+    if (updatedValues)
+      localStorage.setItem("loggedUser", JSON.stringify(updatedValues));
+    dispatch(
+      setUser({
+        user: updatedValues,
+        token: "123",
+      })
+    );
+    const updatedUsers = users.map((u) =>
+      u.email === originalData.email ? { ...u, ...updatedValues } : u
+    );
+
+    localStorage.setItem("users", JSON.stringify(updatedUsers));
     toast.success("User updated successfully");
     setuserEditData(null);
   };
-
+  const handleLogOut = () => {
+    localStorage.removeItem("accessToke");
+    localStorage.removeItem("loggedUser");
+    navigate("/login");
+  };
   return (
     <>
       <Card sx={{ maxWidth: 345 }}>
@@ -50,15 +71,7 @@ function UserDashboard() {
           >
             Edit
           </Button>
-          <Button
-            type="button"
-            onClick={() => {
-              localStorage.removeItem("accessToke");
-              localStorage.removeItem("loggedUser");
-              navigate("/login");
-            }}
-            size="small"
-          >
+          <Button type="button" onClick={handleLogOut} size="small">
             Logout
           </Button>
           {/* <Button size="small">Learn More</Button> */}
