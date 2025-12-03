@@ -74,24 +74,27 @@ function Home() {
   };
   return (
     <>
-      <div className="p-6 bg-white rounded-2xl shadow-md overflow-x-auto">
-        <h2 className="text-xl font-semibold mb-4 text-slate-800">
-          Admin Dashboard
-        </h2>
-        <Button type="button" onClick={handleLogOut} size="small">
-          Logout
-        </Button>
-        <div>
-          <label className="block text-sm font-medium mb-1">Search Title</label>
+      <div className="p-6 bg-gray-50 rounded-3xl shadow-md overflow-x-auto">
+        <div className="flex justify-between">
+          <h2 className="text-xl font-semibold mb-4 text-slate-800">
+            Admin Dashboard
+          </h2>
+          <Button type="button" onClick={handleLogOut} size="small">
+            Logout
+          </Button>
+        </div>
+
+        <div className="flex flex-col">
+          {/* <label className="block text-sm font-medium mb-1">Search Title</label> */}
           <input
             type="text"
-            className="w-full border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 m-5"
+            className=" border px-3 py-2 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 m-5"
             placeholder="Search title and role..."
             value={search}
             onChange={(e) => handleSearch(e.target.value)}
           />
         </div>
-        <table className="w-full border-collapse text-left text-sm md:text-base">
+        <table className="w-full border-collapse text-left text-sm md:text-base  items-center justify-center">
           <thead>
             <tr className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
               <th className="p-3 rounded-l-lg">#</th>
